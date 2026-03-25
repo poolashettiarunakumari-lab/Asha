@@ -1,0 +1,15 @@
+
+
+import socket
+
+def resolve_dns(domain):
+    try:
+        ip_address = socket.gethostbyname(domain)
+        print(f"Domain: {domain}")
+        print(f"IP Address: {ip_address}")
+    except socket.gaierror:
+        print("Error: Unable to resolve domain.")
+
+if __name__ == "__main__":
+    domain_name = input("Enter domain name: ")
+    resolve_dns(domain_name)
